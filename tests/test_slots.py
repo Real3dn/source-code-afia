@@ -36,3 +36,15 @@ def test_booked_slot_is_not_available():
 # Bangladesh, or calling available_slots without `now`.
 # Run with:  python -m pytest tests/test_slots.py -v
 # ---------------------------------------------------------------
+
+
+def test_last_slot_ends_by_closing_time_1600():
+    clinic = Clinic("T-1", "Test 16:00", "Asia/Baghdad", time(8, 0), time(16, 0))
+    last = day_slots(clinic, MONDAY)[-1]
+    assert (last.hour, last.minute) == (15, 40)
+
+
+def test_last_slot_ends_by_closing_time_1210():
+    clinic = Clinic("T-2", "Test 12:10", "Asia/Baghdad", time(8, 0), time(12, 10))
+    last = day_slots(clinic, MONDAY)[-1]
+    assert (last.hour, last.minute) == (11, 40)

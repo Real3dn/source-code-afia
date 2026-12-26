@@ -33,7 +33,7 @@ def day_slots(clinic: Clinic, day: date) -> list[datetime]:
 
     slots = []
     current = start
-    while current <= end:
+    while current + timedelta(minutes=SLOT_MINUTES) <= end:  # must finish by closing
         slots.append(current)
         current += timedelta(minutes=SLOT_MINUTES)
     return slots
